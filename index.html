@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhamad Taufik — BPO Operation Manager | Career Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155'
+            },
+            gold: {
+              300: '#E5CE9A',
+              400: '#D4B475',
+              500: '#B89352',
+              600: '#9A7638'
+            },
+            ivory: {
+              50: '#FCFBF9',
+              100: '#FAF8F5',
+              200: '#F2EFE9'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FAF8F5;
+      color: #0F172A;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(184,147,82,0) 0%, rgba(184,147,82,0.55) 50%, rgba(184,147,82,0) 100%);
+    }
+    @media print {
+      header, #mobile-menu, #photo-controls, #contact-form-card, #print-hide-footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400/30 selection:text-navy-900">
+
+  <!-- Sticky Executive Header -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20 text-ivory-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <span class="w-9 h-9 rounded-lg border border-gold-500/50 bg-navy-800 flex items-center justify-center font-serif-display text-gold-300 font-semibold tracking-wider text-sm group-hover:border-gold-400 transition">MT</span>
+        <span class="font-serif-display text-base sm:text-lg tracking-wide text-ivory-50 whitespace-nowrap">Muhamad Taufik</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-gold-300 transition whitespace-nowrap" data-i18n="nav_about">Profil</a>
+        <a href="#experience" class="hover:text-gold-300 transition whitespace-nowrap" data-i18n="nav_experience">Pengalaman</a>
+        <a href="#competencies" class="hover:text-gold-300 transition whitespace-nowrap" data-i18n="nav_competencies">Kompetensi</a>
+        <a href="#education" class="hover:text-gold-300 transition whitespace-nowrap" data-i18n="nav_education">Pendidikan</a>
+        <a href="#contact" class="hover:text-gold-300 transition whitespace-nowrap" data-i18n="nav_contact">Kontak</a>
+      </nav>
+
+      <!-- Controls: Bilingual Toggle + Print + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="inline-flex rounded-full bg-navy-800 p-0.5 border border-gold-500/30" role="group" aria-label="Language switcher">
+          <button id="btn-lang-id" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-full transition bg-gold-500 text-navy-950">ID</button>
+          <button id="btn-lang-en" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-full transition text-slate-300 hover:text-white">EN</button>
+        </div>
+
+        <button id="btn-print" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold-500/40 text-xs font-medium text-gold-300 hover:bg-gold-500/10 transition whitespace-nowrap">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btn_print">Cetak CV</span>
+        </button>
+
+        <button id="btn-mobile-menu" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-gold-500/20 px-4 py-3 space-y-2 text-sm">
+      <a href="#about" class="block py-1.5 text-slate-200 hover:text-gold-300 mobile-nav-link" data-i18n="nav_about">Profil</a>
+      <a href="#experience" class="block py-1.5 text-slate-200 hover:text-gold-300 mobile-nav-link" data-i18n="nav_experience">Pengalaman</a>
+      <a href="#competencies" class="block py-1.5 text-slate-200 hover:text-gold-300 mobile-nav-link" data-i18n="nav_competencies">Kompetensi</a>
+      <a href="#education" class="block py-1.5 text-slate-200 hover:text-gold-300 mobile-nav-link" data-i18n="nav_education">Pendidikan</a>
+      <a href="#contact" class="block py-1.5 text-slate-200 hover:text-gold-300 mobile-nav-link" data-i18n="nav_contact">Kontak</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative bg-navy-900 text-ivory-50 overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 80% 20%, rgba(184,147,82,0.35), transparent 45%), radial-gradient(circle at 15% 85%, rgba(51,65,85,0.5), transparent 50%);"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs font-medium tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span data-i18n="hero_badge">BPO & Contact Center Leadership</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ivory-50 leading-tight">
+              Muhamad Taufik
+            </h1>
+            <p class="text-lg sm:text-xl text-gold-300 font-medium tracking-wide" data-i18n="hero_role">
+              Operation Manager · Strategi Layanan Pelanggan & Keunggulan Operasional
+            </p>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="hero_summary">
+            Pemimpin operasional BPO & Contact Center berpengalaman lebih dari 11 tahun dalam mengelola operasi berskala hingga 300+ kursi, meningkatkan kepuasan pelanggan (CSAT) hingga +85%, serta memimpin efisiensi biaya dan kemitraan vendor BPO.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm transition shadow-lg shadow-gold-500/15">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span data-i18n="hero_cta_contact">Hubungi Saya</span>
+            </a>
+            <a href="https://www.linkedin.com/in/muhamad-taufik-00a759ba/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-600 hover:border-gold-400 text-ivory-50 hover:text-gold-300 font-medium text-sm transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 pl-1">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
+              <span>Mustika Jaya, Bekasi, Indonesia</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Portrait Frame with Interactive Photo Upload -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="w-full max-w-xs sm:max-w-sm bg-navy-800/80 border border-gold-500/30 rounded-2xl p-5 shadow-2xl">
+            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-navy-900 border border-gold-500/20 flex flex-col items-center justify-center text-center">
+              <!-- Default Monogram Placeholder -->
+              <div id="photo-placeholder" class="flex flex-col items-center justify-center px-6 space-y-4">
+                <div class="w-24 h-24 rounded-full border-2 border-gold-500/60 bg-navy-900/90 flex items-center justify-center shadow-inner">
+                  <span class="font-serif-display text-3xl font-semibold text-gold-300 tracking-widest">MT</span>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-sm font-medium text-ivory-50" data-i18n="photo_placeholder_title">Foto Profil Profesional</p>
+                  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="photo_placeholder_desc">Unggah foto Anda langsung di sini untuk pratinjau instan di portofolio.</p>
+                </div>
+              </div>
+
+              <!-- Uploaded Photo Preview -->
+              <img id="photo-preview" src="" alt="Muhamad Taufik" class="hidden w-full h-full object-cover" />
+            </div>
+
+            <div id="photo-controls" class="mt-4 flex items-center justify-between gap-2">
+              <label for="photo-input" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-medium cursor-pointer transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btn_upload_photo">Pasang Foto</span>
+              </label>
+              <input id="photo-input" type="file" accept="image/*" class="hidden" />
+              <button id="btn-reset-photo" type="button" class="hidden px-3 py-2 rounded-lg border border-slate-600 hover:border-slate-400 text-slate-300 text-xs font-medium transition" data-i18n="btn_reset_photo">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Impact Metrics Strip -->
+      <div class="mt-14 pt-10 border-t border-gold-500/20 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-1">
+          <div class="font-serif-display text-3xl sm:text-4xl font-semibold text-gold-300">11+</div>
+          <div class="text-xs sm:text-sm text-slate-300" data-i18n="metric_years">Tahun Pengalaman Contact Center</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-serif-display text-3xl sm:text-4xl font-semibold text-gold-300">300+</div>
+          <div class="text-xs sm:text-sm text-slate-300" data-i18n="metric_seats">Kapasitas Kursi Dikelola (Lazada)</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-serif-display text-3xl sm:text-4xl font-semibold text-gold-300">+85%</div>
+          <div class="text-xs sm:text-sm text-slate-300" data-i18n="metric_csat">Peningkatan Skor CSAT</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-serif-display text-3xl sm:text-4xl font-semibold text-gold-300">10%</div>
+          <div class="text-xs sm:text-sm text-slate-300" data-i18n="metric_cost">Efisiensi Biaya Operasional</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Executive Profile -->
+  <section id="about" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4 space-y-2">
+        <p class="text-xs font-semibold tracking-widest uppercase text-gold-600" data-i18n="about_kicker">Ringkasan Eksekutif</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-navy-900" data-i18n="about_title">Kepemimpinan Berbasis Data & Kualitas Layanan</h2>
+      </div>
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
+        <p class="text-slate-700 leading-relaxed text-base sm:text-lg" data-i18n="about_p1">
+          Sebagai Operation Manager di industri BPO dan Contact Center selama lebih dari 11 tahun, saya berfokus pada penyelarasan strategi bisnis dengan eksekusi operasional harian. Mulai dari pengelolaan tim analitik data hingga memimpin operasi contact center berkapasitas 300 kursi dan mengelola 3 mitra BPO eksternal, pendekatan saya selalu bertumpu pada standar mutu yang ketat, metrik kinerja yang terukur, dan pembinaan tim lintas fungsi.
+        </p>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base" data-i18n="about_p2">
+          Saat ini di Soluvix / Staffinc, saya memimpin operasional harian contact center berkapasitas 41 kursi bersama tim supervisor dan agen untuk memastikan ketepatan SLA, peluncuran proyek baru yang mulus, serta peningkatan kepuasan pelanggan secara berkelanjutan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- Experience & Scale Visualization -->
+  <section id="experience" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div class="space-y-2">
+        <p class="text-xs font-semibold tracking-widest uppercase text-gold-600" data-i18n="exp_kicker">Rekam Jejak Karir</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-navy-900" data-i18n="exp_title">Pengalaman Profesional</h2>
+      </div>
+
+      <!-- Interactive Role Filter -->
+      <div class="inline-flex flex-wrap gap-2" role="group" aria-label="Experience filter">
+        <button type="button" data-filter="all" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-ivory-50 transition" data-i18n="filter_all">Semua</button>
+        <button type="button" data-filter="leadership" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-slate-700 hover:border-gold-500 transition" data-i18n="filter_leadership">Manajemen Operasi</button>
+        <button type="button" data-filter="analytics" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-slate-700 hover:border-gold-500 transition" data-i18n="filter_analytics">Analitik & Pelaporan</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Timeline Cards -->
+      <div id="experience-list" class="lg:col-span-7 space-y-6">
+        <!-- Rendered by JS for seamless bilingual updates -->
+      </div>
+
+      <!-- Operational Impact Chart Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm sticky top-24">
+          <div class="space-y-1 mb-4">
+            <h3 class="font-serif-display text-xl font-semibold text-navy-900" data-i18n="chart_title">Skala Operasi & Dampak CSAT</h3>
+            <p class="text-xs text-slate-500" data-i18n="chart_subtitle">Perbandingan kapasitas kursi contact center dan pencapaian peningkatan CSAT (%)</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="impactChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-stone-100 grid grid-cols-2 gap-3 text-xs text-slate-600">
+            <div class="bg-ivory-100 rounded-lg p-3">
+              <div class="font-semibold text-navy-900">Soluvix / Staffinc</div>
+              <div data-i18n="chart_note_1">41 kursi · 7 supervisor & agen</div>
+            </div>
+            <div class="bg-ivory-100 rounded-lg p-3">
+              <div class="font-semibold text-navy-900">Lazada Indonesia</div>
+              <div data-i18n="chart_note_2">300 kursi · 3 mitra BPO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- Core Competencies -->
+  <section id="competencies" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="space-y-2 mb-10">
+      <p class="text-xs font-semibold tracking-widest uppercase text-gold-600" data-i18n="comp_kicker">Keahlian Inti</p>
+      <h2 class="font-serif-display text-3xl font-semibold text-navy-900" data-i18n="comp_title">Kompetensi Strategis & Operasional</h2>
+    </div>
+
+    <div id="competencies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <div class="gold-hairline max-w-6xl mx-auto"></div>
+
+  <!-- Education & Languages -->
+  <section id="education" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Education Card -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-300 flex items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <h2 class="font-serif-display text-2xl font-semibold text-navy-900" data-i18n="edu_title">Pendidikan</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div class="border-l-2 border-gold-500 pl-4 space-y-1">
+            <div class="text-xs font-semibold text-gold-600">1996 – 2001</div>
+            <h3 class="font-semibold text-navy-900 text-base" data-i18n="edu_uni_degree">Sarjana Administrasi Bisnis (Bachelor's Degree)</h3>
+            <p class="text-sm text-slate-600">Universitas Indonesia</p>
+          </div>
+          <div class="border-l-2 border-stone-300 pl-4 space-y-1">
+            <div class="text-xs font-semibold text-slate-500">1993 – 1996</div>
+            <h3 class="font-semibold text-navy-900 text-base" data-i18n="edu_hs_major">Ilmu Pengetahuan Sosial (Social Science)</h3>
+            <p class="text-sm text-slate-600">SMA N 1 Bekasi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages & Executive Profile Card -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-300 flex items-center justify-center">
+            <i data-lucide="languages" class="w-5 h-5"></i>
+          </div>
+          <h2 class="font-serif-display text-2xl font-semibold text-navy-900" data-i18n="lang_title">Bahasa & Informasi Tambahan</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-medium">
+              <span data-i18n="lang_id_label">Bahasa Indonesia</span>
+              <span class="text-gold-600" data-i18n="lang_id_level">Penutur Asli (Native)</span>
+            </div>
+            <div class="h-2 rounded-full bg-stone-100 overflow-hidden">
+              <div class="h-full bg-navy-900 rounded-full" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-medium">
+              <span data-i18n="lang_en_label">Bahasa Inggris</span>
+              <span class="text-gold-600" data-i18n="lang_en_level">Menengah (Intermediate)</span>
+            </div>
+            <div class="h-2 rounded-full bg-stone-100 overflow-hidden">
+              <div class="h-full bg-gold-500 rounded-full" style="width: 72%"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-sm text-slate-600">
+            <span data-i18n="domain_label">Situs Resmi</span>
+            <span class="font-medium text-navy-900">www.muhamad.taufik.id</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-navy-900 text-ivory-50 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold tracking-widest uppercase text-gold-300" data-i18n="contact_kicker">Mari Terhubung</p>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-ivory-50" data-i18n="contact_title">Diskusi Peluang & Kolaborasi</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+              Terbuka untuk diskusi seputar kepemimpinan operasional BPO, transformasi layanan pelanggan, dan peluang strategis lainnya.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-navy-800/80 border border-gold-500/20">
+              <a href="mailto:taufik.bekasi@gmail.com" class="flex items-center gap-3 text-ivory-50 hover:text-gold-300 transition truncate">
+                <i data-lucide="mail" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <span class="truncate">taufik.bekasi@gmail.com</span>
+              </a>
+              <button id="btn-copy-email" type="button" class="px-2.5 py-1 rounded-md bg-gold-500/15 hover:bg-gold-500/30 text-gold-300 text-xs font-medium shrink-0 transition" data-i18n="btn_copy">Salin</button>
+            </div>
+
+            <a href="https://wa.me/6281297722245" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-800/80 border border-gold-500/20 text-ivory-50 hover:text-gold-300 transition">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>+62-812-97722245 (WhatsApp / Telepon)</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/muhamad-taufik-00a759ba/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-800/80 border border-gold-500/20 text-ivory-50 hover:text-gold-300 transition">
+              <i data-lucide="linkedin" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>linkedin.com/in/muhamad-taufik-00a759ba</span>
+            </a>
+
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-800/40 border border-slate-700/60 text-slate-300">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>Mustika Jaya, Bekasi, Indonesia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Inquiry Card -->
+        <div id="contact-form-card" class="lg:col-span-7 bg-white text-navy-900 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <h3 class="font-serif-display text-2xl font-semibold mb-1" data-i18n="form_title">Kirim Pesan Singkat</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mb-6" data-i18n="form_subtitle">Pesan Anda akan disiapkan untuk dikirim langsung melalui email atau WhatsApp.</p>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="form_name">Nama Lengkap</label>
+                <input id="sender-name" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm" placeholder="Budi Santoso" />
+              </div>
+              <div>
+                <label for="sender-org" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="form_org">Perusahaan / Organisasi</label>
+                <input id="sender-org" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm" placeholder="PT Contoh Indonesia" />
+              </div>
+            </div>
+            <div>
+              <label for="sender-message" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="form_msg">Pesan / Topik Diskusi</label>
+              <textarea id="sender-message" rows="4" required class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm" placeholder="..."></textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-ivory-50 text-sm font-semibold transition">
+                <i data-lucide="send" class="w-4 h-4 text-gold-300"></i>
+                <span data-i18n="form_submit">Siapkan Pesan Email</span>
+              </button>
+              <button id="btn-send-wa" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-gold-500 text-gold-600 hover:bg-gold-500/10 text-sm font-semibold transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="form_wa">Kirim via WhatsApp</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="print-hide-footer" class="bg-navy-950 text-slate-400 py-6 text-center text-xs border-t border-gold-500/15">
+    <p>© 2026 Muhamad Taufik · Bekasi, Indonesia · www.muhamad.taufik.id</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-900 border border-gold-500/40 text-ivory-50 text-xs sm:text-sm shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const I18N = {
+      id: {
+        nav_about: 'Profil',
+        nav_experience: 'Pengalaman',
+        nav_competencies: 'Kompetensi',
+        nav_education: 'Pendidikan',
+        nav_contact: 'Kontak',
+        btn_print: 'Cetak CV',
+        hero_badge: 'Kepemimpinan BPO & Contact Center',
+        hero_role: 'Operation Manager · Strategi Layanan Pelanggan & Keunggulan Operasional',
+        hero_summary: 'Pemimpin operasional BPO & Contact Center berpengalaman lebih dari 11 tahun dalam mengelola operasi berskala hingga 300+ kursi, meningkatkan kepuasan pelanggan (CSAT) hingga +85%, serta memimpin efisiensi biaya dan kemitraan vendor BPO.',
+        hero_cta_contact: 'Hubungi Saya',
+        photo_placeholder_title: 'Foto Profil Profesional',
+        photo_placeholder_desc: 'Unggah foto Anda langsung di sini untuk pratinjau instan di portofolio.',
+        btn_upload_photo: 'Pasang Foto',
+        btn_reset_photo: 'Reset',
+        metric_years: 'Tahun Pengalaman Contact Center',
+        metric_seats: 'Kapasitas Kursi Dikelola (Lazada)',
+        metric_csat: 'Peningkatan Skor CSAT',
+        metric_cost: 'Efisiensi Biaya Operasional',
+        about_kicker: 'Ringkasan Eksekutif',
+        about_title: 'Kepemimpinan Berbasis Data & Kualitas Layanan',
+        about_p1: 'Sebagai Operation Manager di industri BPO dan Contact Center selama lebih dari 11 tahun, saya berfokus pada penyelarasan strategi bisnis dengan eksekusi operasional harian. Mulai dari pengelolaan tim analitik data hingga memimpin operasi contact center berkapasitas 300 kursi dan mengelola 3 mitra BPO eksternal, pendekatan saya selalu bertumpu pada standar mutu yang ketat, metrik kinerja yang terukur, dan pembinaan tim lintas fungsi.',
+        about_p2: 'Saat ini di Soluvix / Staffinc, saya memimpin operasional harian contact center berkapasitas 41 kursi bersama tim supervisor dan agen untuk memastikan ketepatan SLA, peluncuran proyek baru yang mulus, serta peningkatan kepuasan pelanggan secara berkelanjutan.',
+        exp_kicker: 'Rekam Jejak Karir',
+        exp_title: 'Pengalaman Profesional',
+        filter_all: 'Semua',
+        filter_leadership: 'Manajemen Operasi',
+        filter_analytics: 'Analitik & Pelaporan',
+        chart_title: 'Skala Operasi & Dampak CSAT',
+        chart_subtitle: 'Perbandingan kapasitas kursi contact center dan pencapaian peningkatan CSAT (%)',
+        chart_note_1: '41 kursi · 7 supervisor & agen',
+        chart_note_2: '300 kursi · 3 mitra BPO',
+        comp_kicker: 'Keahlian Inti',
+        comp_title: 'Kompetensi Strategis & Operasional',
+        edu_title: 'Pendidikan',
+        edu_uni_degree: 'Sarjana Administrasi Bisnis (Bachelor\'s Degree)',
+        edu_hs_major: 'Ilmu Pengetahuan Sosial (Social Science)',
+        lang_title: 'Bahasa & Informasi Tambahan',
+        lang_id_label: 'Bahasa Indonesia',
+        lang_id_level: 'Penutur Asli (Native)',
+        lang_en_label: 'Bahasa Inggris',
+        lang_en_level: 'Menengah (Intermediate)',
+        domain_label: 'Situs Resmi',
+        contact_kicker: 'Mari Terhubung',
+        contact_title: 'Diskusi Peluang & Kolaborasi',
+        contact_desc: 'Terbuka untuk diskusi seputar kepemimpinan operasional BPO, transformasi layanan pelanggan, dan peluang strategis lainnya.',
+        btn_copy: 'Salin',
+        form_title: 'Kirim Pesan Singkat',
+        form_subtitle: 'Pesan Anda akan disiapkan untuk dikirim langsung melalui email atau WhatsApp.',
+        form_name: 'Nama Lengkap',
+        form_org: 'Perusahaan / Organisasi',
+        form_msg: 'Pesan / Topik Diskusi',
+        form_submit: 'Siapkan Pesan Email',
+        form_wa: 'Kirim via WhatsApp',
+        toast_copied: 'Email taufik.bekasi@gmail.com berhasil disalin.',
+        toast_photo: 'Foto profil berhasil dipasang.',
+        toast_form: 'Membuka aplikasi pesan dengan draf Anda.'
+      },
+      en: {
+        nav_about: 'Profile',
+        nav_experience: 'Experience',
+        nav_competencies: 'Competencies',
+        nav_education: 'Education',
+        nav_contact: 'Contact',
+        btn_print: 'Print CV',
+        hero_badge: 'BPO & Contact Center Leadership',
+        hero_role: 'Operation Manager · Customer Experience & Operational Excellence',
+        hero_summary: 'Results-oriented BPO & Contact Center Operation Manager with 11+ years of experience scaling operations up to 300+ seats, driving +85% CSAT improvements, and leading cost optimization and BPO vendor partnerships.',
+        hero_cta_contact: 'Get in Touch',
+        photo_placeholder_title: 'Professional Portrait',
+        photo_placeholder_desc: 'Upload your photo directly here for an instant portfolio preview.',
+        btn_upload_photo: 'Upload Photo',
+        btn_reset_photo: 'Reset',
+        metric_years: 'Years Contact Center Experience',
+        metric_seats: 'Max Seats Managed (Lazada)',
+        metric_csat: 'CSAT Score Increase',
+        metric_cost: 'Operational Cost Reduction',
+        about_kicker: 'Executive Summary',
+        about_title: 'Data-Driven Leadership & Service Excellence',
+        about_p1: 'With over 11 years in the BPO and Contact Center industry, I specialize in aligning corporate strategy with daily operational execution. From data analytics foundations to directing a 300-seat contact center and mentoring 3 external BPO partners, my approach combines strict quality governance, measurable KPIs, and cross-functional team development.',
+        about_p2: 'Currently at Soluvix / Staffinc, I oversee daily operations of a 41-seat contact center alongside 7 supervisors and agents—ensuring SLA adherence, seamless project launches, and continuous customer satisfaction growth.',
+        exp_kicker: 'Career Track Record',
+        exp_title: 'Professional Experience',
+        filter_all: 'All Roles',
+        filter_leadership: 'Operations Leadership',
+        filter_analytics: 'Analytics & Reporting',
+        chart_title: 'Operational Scale & CSAT Impact',
+        chart_subtitle: 'Contact center seat capacity and CSAT improvement (%) across leadership roles',
+        chart_note_1: '41 seats · 7 supervisors & agents',
+        chart_note_2: '300 seats · 3 BPO partners',
+        comp_kicker: 'Core Capabilities',
+        comp_title: 'Strategic & Operational Competencies',
+        edu_title: 'Education',
+        edu_uni_degree: 'Bachelor\'s Degree in Business Administration',
+        edu_hs_major: 'Social Science',
+        lang_title: 'Languages & Details',
+        lang_id_label: 'Indonesian',
+        lang_id_level: 'Native',
+        lang_en_label: 'English',
+        lang_en_level: 'Intermediate',
+        domain_label: 'Website',
+        contact_kicker: 'Connect',
+        contact_title: 'Opportunities & Collaboration',
+        contact_desc: 'Open to executive discussions on BPO operations leadership, customer experience transformation, and strategic advisory.',
+        btn_copy: 'Copy',
+        form_title: 'Send a Brief Inquiry',
+        form_subtitle: 'Your message will be prepared for direct delivery via email or WhatsApp.',
+        form_name: 'Full Name',
+        form_org: 'Company / Organization',
+        form_msg: 'Message / Topic',
+        form_submit: 'Compose Email',
+        form_wa: 'Send via WhatsApp',
+        toast_copied: 'Email taufik.bekasi@gmail.com copied to clipboard.',
+        toast_photo: 'Profile photo updated.',
+        toast_form: 'Opening your messaging client with the drafted inquiry.'
+      }
+    };
+
+    const EXPERIENCES = [
+      {
+        id: 'soluvix',
+        category: 'leadership',
+        period_id: '2024 – Sekarang',
+        period_en: '2024 – Present',
+        role_id: 'Operation Manager',
+        role_en: 'Operation Manager',
+        company: 'Soluvix / Staffinc',
+        location: 'Jakarta, Indonesia',
+        badge_id: 'Aktif',
+        badge_en: 'Current',
+        highlights_id: [
+          'Mengawasi operasional harian contact center berkapasitas 41 kursi dengan kepatuhan ketat terhadap standar kualitas dan protokol operasional.',
+          'Merancang dan mengelola metrik kinerja layanan yang menghasilkan peningkatan skor kepuasan pelanggan (CSAT) sebesar +85%.',
+          'Memimpin dan membimbing tim yang terdiri dari 7 supervisor dan agen untuk mendorong budaya perbaikan berkelanjutan.',
+          'Berkolaborasi lintas fungsi untuk meluncurkan proyek baru dan menyelesaikan tantangan operasional secara proaktif.'
+        ],
+        highlights_en: [
+          'Oversee daily operations of a 41-seat contact center, ensuring strict adherence to quality standards and operational protocols.',
+          'Implemented and managed performance metrics that delivered an +85% increase in Customer Satisfaction (CSAT) scores.',
+          'Lead and mentor a team of 7 supervisors and agents, fostering continuous improvement and professional growth.',
+          'Partner with cross-functional teams to launch new projects and resolve operational challenges proactively.'
+        ]
+      },
+      {
+        id: 'lazada',
+        category: 'leadership',
+        period_id: '2012 – 2023',
+        period_en: '2012 – 2023',
+        role_id: 'Customer Service Manager / BPO Relation Officer',
+        role_en: 'Customer Service Manager / BPO Relation Officer',
+        company: 'PT. Ecart Web Portal Indonesia (Lazada Indonesia)',
+        location: 'Jakarta, Indonesia',
+        badge_id: '11 Tahun',
+        badge_en: '11 Years',
+        highlights_id: [
+          'Memimpin operasional harian contact center berskala besar (300 kursi) sesuai target SLA dan standar kualitas perusahaan.',
+          'Meningkatkan skor kepuasan pelanggan (CSAT) sebesar +85% melalui pengelolaan metrik dan perbaikan tingkat layanan yang terarah.',
+          'Mengarahkan dan membina 3 perusahaan mitra BPO eksternal agar selaras dengan sasaran strategis perusahaan.',
+          'Mengoptimalkan proses operasional sehingga berhasil menekan biaya operasional sebesar 10%.'
+        ],
+        highlights_en: [
+          'Directed daily operations of a large-scale 300-seat contact center with rigorous SLA and quality compliance.',
+          'Drove an +85% surge in CSAT scores through targeted service-level optimization and performance management.',
+          'Directed and mentored 3 external BPO partner companies, aligning vendor deliverables with corporate goals.',
+          'Executed process optimization frameworks that achieved a 10% reduction in operational expenses.'
+        ]
+      },
+      {
+        id: 'tp',
+        category: 'analytics',
+        period_id: '2008 – 2012',
+        period_en: '2008 – 2012',
+        role_id: 'Database Analyst & Reporting',
+        role_en: 'Database Analyst & Reporting',
+        company: 'PT. Teleperformance Indonesia',
+        location: 'Jakarta, Indonesia',
+        badge_id: '4 Tahun',
+        badge_en: '4 Years',
+        highlights_id: [
+          'Menyelaraskan tim operasional untuk menjalankan strategi perusahaan berbasis data dan target yang terukur.',
+          'Mendukung manajemen perubahan (change management) melalui pelaporan analitik yang akurat dan berkelanjutan.',
+          'Menjamin penyampaian layanan pelanggan yang efisien, akurat secara analitis, dan hemat biaya.'
+        ],
+        highlights_en: [
+          'Orchestrated operations teams to execute unified corporate strategies backed by data-driven objectives.',
+          'Supported organizational change management initiatives through continuous analytical reporting.',
+          'Delivered customer service reporting with high analytical accuracy and cost-effectiveness.'
+        ]
+      }
+    ];
+
+    const COMPETENCIES = [
+      {
+        icon: 'award',
+        title_id: 'Operasional & Strategi Layanan',
+        title_en: 'Operations & Service Strategy',
+        items_id: ['Operational Excellence', 'Customer Service Management (CX)', 'Performance & SLA Management'],
+        items_en: ['Operational Excellence', 'Customer Service Management (CX)', 'Performance & SLA Management']
+      },
+      {
+        icon: 'users',
+        title_id: 'Kepemimpinan & Kemitraan BPO',
+        title_en: 'Leadership & BPO Partnerships',
+        items_id: ['BPO Vendor Management', 'Team Leadership & Mentoring', 'Change Management'],
+        items_en: ['BPO Vendor Management', 'Team Leadership & Mentoring', 'Change Management']
+      },
+      {
+        icon: 'bar-chart-3',
+        title_id: 'Analitik & Efisiensi Biaya',
+        title_en: 'Analytics & Cost Optimization',
+        items_id: ['Process Optimization & Cost Control', 'Data Analytics & Reporting', 'Critical Thinking & Problem Solving'],
+        items_en: ['Process Optimization & Cost Control', 'Data Analytics & Reporting', 'Critical Thinking & Problem Solving']
+      }
+    ];
+
+    let currentLang = 'id';
+    let currentFilter = 'all';
+    let impactChart = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experience-list');
+      const filtered = EXPERIENCES.filter(item => currentFilter === 'all' || item.category === currentFilter);
+      container.innerHTML = filtered.map(exp => {
+        const period = currentLang === 'id' ? exp.period_id : exp.period_en;
+        const role = currentLang === 'id' ? exp.role_id : exp.role_en;
+        const badge = currentLang === 'id' ? exp.badge_id : exp.badge_en;
+        const highlights = currentLang === 'id' ? exp.highlights_id : exp.highlights_en;
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:border-gold-400/70 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-semibold text-gold-600 uppercase tracking-wider">${period}</div>
+                <h3 class="font-serif-display text-xl font-semibold text-navy-900 mt-0.5">${role}</h3>
+                <p class="text-sm font-medium text-slate-600">${exp.company} · ${exp.location}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-900/5 text-navy-900 border border-stone-200">${badge}</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+              ${highlights.map(h => `<li>${h}</li>`).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCompetencies() {
+      const grid = document.getElementById('competencies-grid');
+      grid.innerHTML = COMPETENCIES.map(comp => {
+        const title = currentLang === 'id' ? comp.title_id : comp.title_en;
+        const items = currentLang === 'id' ? comp.items_id : comp.items_en;
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-300 flex items-center justify-center">
+              <i data-lucide="${comp.icon}" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif-display text-xl font-semibold text-navy-900">${title}</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              ${items.map(it => `
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>${it}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('impactChart').getContext('2d');
+      const labels = ['Lazada Indonesia\n(2012–2023)', 'Soluvix / Staffinc\n(2024–Present)'];
+      const seatLabel = currentLang === 'id' ? 'Kapasitas Kursi' : 'Seats Managed';
+      const csatLabel = currentLang === 'id' ? 'Peningkatan CSAT (%)' : 'CSAT Increase (%)';
+
+      if (impactChart) impactChart.destroy();
+      impactChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: seatLabel,
+              data: [300, 41],
+              backgroundColor: '#0F172A',
+              borderRadius: 6,
+              barPercentage: 0.55
+            },
+            {
+              label: csatLabel,
+              data: [85, 85],
+              backgroundColor: '#B89352',
+              borderRadius: 6,
+              barPercentage: 0.55
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                font: { family: 'Inter', size: 12 }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(15,23,42,0.06)' }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const btnId = document.getElementById('btn-lang-id');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (lang === 'id') {
+        btnId.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition bg-gold-500 text-navy-950';
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition text-slate-300 hover:text-white';
+      } else {
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition bg-gold-500 text-navy-950';
+        btnId.className = 'px-2.5 py-1 text-xs font-semibold rounded-full transition text-slate-300 hover:text-white';
+      }
+
+      renderExperience();
+      renderCompetencies();
+      renderChart();
+    }
+
+    function setPhotoPreview(dataUrl) {
+      const img = document.getElementById('photo-preview');
+      const placeholder = document.getElementById('photo-placeholder');
+      const resetBtn = document.getElementById('btn-reset-photo');
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restore saved photo if available
+      try {
+        const savedPhoto = localStorage.getItem('mt_portfolio_photo');
+        if (savedPhoto) setPhotoPreview(savedPhoto);
+      } catch (e) {}
+
+      // Language buttons
+      document.getElementById('btn-lang-id').addEventListener('click', () => applyLanguage('id'));
+      document.getElementById('btn-lang-en').addEventListener('click', () => applyLanguage('en'));
+
+      // Print button
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Experience filter buttons
+      document.querySelectorAll('.exp-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.exp-filter-btn').forEach(b => {
+            b.className = 'exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-slate-700 hover:border-gold-500 transition';
+          });
+          btn.className = 'exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-ivory-50 transition';
+          renderExperience();
+        });
+      });
+
+      // Photo upload & reset
+      document.getElementById('photo-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result;
+          setPhotoPreview(result);
+          try { localStorage.setItem('mt_portfolio_photo', result); } catch (err) {}
+          showToast(I18N[currentLang].toast_photo);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btn-reset-photo').addEventListener('click', () => {
+        setPhotoPreview(null);
+        document.getElementById('photo-input').value = '';
+        try { localStorage.removeItem('mt_portfolio_photo'); } catch (err) {}
+      });
+
+      // Copy email
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        const email = 'taufik.bekasi@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast(I18N[currentLang].toast_copied)).catch(() => fallbackCopy(email));
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(I18N[currentLang].toast_copied);
+      }
+
+      // Contact form email & WhatsApp
+      function buildInquiryText() {
+        const name = document.getElementById('sender-name').value.trim();
+        const org = document.getElementById('sender-org').value.trim();
+        const msg = document.getElementById('sender-message').value.trim();
+        const header = org ? `${name} (${org})` : name;
+        return { name, msg, full: `Halo Pak Muhamad Taufik,\n\nPerkenalkan saya ${header}.\n\n${msg}` };
+      }
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { name, full } = buildInquiryText();
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(full);
+        window.open(`mailto:taufik.bekasi@gmail.com?subject=${subject}&body=${body}`, '_blank');
+        showToast(I18N[currentLang].toast_form);
+      });
+
+      document.getElementById('btn-send-wa').addEventListener('click', () => {
+        const form = document.getElementById('contact-form');
+        if (!form.reportValidity()) return;
+        const { full } = buildInquiryText();
+        window.open(`https://wa.me/6281297722245?text=${encodeURIComponent(full)}`, '_blank', 'noopener,noreferrer');
+        showToast(I18N[currentLang].toast_form);
+      });
+
+      applyLanguage('id');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
